@@ -1,5 +1,8 @@
 <!-- "message" is the request in a request flow and the response in a response
      flow, so this check follows wherever the step is attached -->
-<MessageValidation async="false" continueOnError="false" enabled="true" xmlns="http://www.sap.com/apimgmt">
-	<Source>message</Source>
+<MessageValidation async="false"
+     continueOnError="false"
+     enabled="true"
+     xmlns="http://www.sap.com/apimgmt">
+     <Source>message</Source>
 </MessageValidation>

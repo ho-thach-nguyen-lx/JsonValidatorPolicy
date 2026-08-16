@@ -6,7 +6,7 @@
 	<!-- Defines the response message returned to the requesting client -->
 	<FaultResponse>
 		<Set>
-			<!-- Sets or overwrites HTTP headers in the respone message -->
+			<!-- Sets or overwrites HTTP headers in the response message -->
 			<Headers />
 			<Payload contentType="application/json"
 				variablePrefix="#"
@@ -23,7 +23,6 @@
 			    }
 			</Payload>
 			<StatusCode>400</StatusCode>
-			<!-- sets the reason phrase of the response -->
 			<ReasonPhrase>Bad Request</ReasonPhrase>
 		</Set>
 	</FaultResponse>
