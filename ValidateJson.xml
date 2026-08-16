@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PolicyTemplateContainer>
+    <name>ValidateJson</name>
+    <version>1</version>
+    <title>ValidateJson</title>
+    <description>Validates the request body against a JSON schema defined per route by SetJsonSchema.</description>
+    <proxyEndPointxml>&lt;preFlow&gt;&lt;name&gt;PreFlow&lt;/name&gt;&lt;request&gt;&lt;isRequest&gt;true&lt;/isRequest&gt;&lt;steps&gt;&lt;step&gt;&lt;policy_name&gt;SetJsonSchema&lt;/policy_name&gt;&lt;condition&gt; &lt;/condition&gt;&lt;sequence&gt;1&lt;/sequence&gt;&lt;/step&gt;&lt;step&gt;&lt;policy_name&gt;CheckMalformedJson&lt;/policy_name&gt;&lt;condition&gt; &lt;/condition&gt;&lt;sequence&gt;2&lt;/sequence&gt;&lt;/step&gt;&lt;step&gt;&lt;policy_name&gt;ValidateJson&lt;/policy_name&gt;&lt;condition&gt; &lt;/condition&gt;&lt;sequence&gt;3&lt;/sequence&gt;&lt;/step&gt;&lt;step&gt;&lt;policy_name&gt;InvalidJson&lt;/policy_name&gt;&lt;condition&gt;validRequest = false&lt;/condition&gt;&lt;sequence&gt;4&lt;/sequence&gt;&lt;/step&gt;&lt;/steps&gt;&lt;/request&gt;&lt;response&gt;&lt;isRequest&gt;false&lt;/isRequest&gt;&lt;steps&gt;&lt;/steps&gt;&lt;/response&gt;&lt;/preFlow&gt;&lt;postFlow&gt;&lt;name&gt;PostFlow&lt;/name&gt;&lt;request&gt;&lt;isRequest&gt;true&lt;/isRequest&gt;&lt;steps&gt;&lt;/steps&gt;&lt;/request&gt;&lt;response&gt;&lt;isRequest&gt;false&lt;/isRequest&gt;&lt;steps&gt;&lt;/steps&gt;&lt;/response&gt;&lt;/postFlow&gt;</proxyEndPointxml>
+    <life_cycle>
+        <changed_by>S0021679776</changed_by>
+        <created_by>S0021679776</created_by>
+    </life_cycle>
+    <targetEndPointxml>&lt;preFlow&gt;&lt;name&gt;PreFlow&lt;/name&gt;&lt;request&gt;&lt;isRequest&gt;true&lt;/isRequest&gt;&lt;steps&gt;&lt;/steps&gt;&lt;/request&gt;&lt;response&gt;&lt;isRequest&gt;false&lt;/isRequest&gt;&lt;steps&gt;&lt;/steps&gt;&lt;/response&gt;&lt;/preFlow&gt;&lt;postFlow&gt;&lt;name&gt;PostFlow&lt;/name&gt;&lt;request&gt;&lt;isRequest&gt;true&lt;/isRequest&gt;&lt;steps&gt;&lt;/steps&gt;&lt;/request&gt;&lt;response&gt;&lt;isRequest&gt;false&lt;/isRequest&gt;&lt;steps&gt;&lt;/steps&gt;&lt;/response&gt;&lt;/postFlow&gt;</targetEndPointxml>
+    <policies>
+        <policy type="AssignMessage">SetJsonSchema</policy>
+        <policy type="MessageValidation">CheckMalformedJson</policy>
+        <policy type="Javascript">ValidateJson</policy>
+        <policy type="RaiseFault">InvalidJson</policy>
+    </policies>
+    <fileResources>
+        <fileResource type="js">tv4</fileResource>
+        <fileResource type="js">JsonValidate</fileResource>
+    </fileResources>
+</PolicyTemplateContainer>

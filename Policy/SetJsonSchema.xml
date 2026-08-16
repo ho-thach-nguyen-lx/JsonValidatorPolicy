@@ -1,0 +1,43 @@
+<!-- Hardcodes the JSON schema this route validates against - no KVM, no
+     base64. Edit the Value below for the route this instance serves.
+
+     To validate a second route against a different schema: duplicate this
+     file under a new policy name (e.g. SetJsonSchema_Booking), give it its
+     own <Value>, declare it in ValidateJson.xml's <policies> list, and attach
+     it as the first step of that route's flow, in place of this one.
+     CheckMalformedJson, ValidateJson and InvalidJson are shared as-is - only
+     this step changes. -->
+<AssignMessage async="false"
+    continueOnError="false"
+    enabled="true"
+    xmlns='http://www.sap.com/apimgmt'>
+    <AssignVariable>
+        <Name>jsonSchema</Name>
+        <Value>{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Welcome5",
+    "definitions": {
+        "Welcome5": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "ID": { "type": "string" },
+                "String": { "type": "string" },
+                "Date": { "type": "string", "format": "date-time" },
+            },
+            "required": [
+                "ID"
+            ],
+            "title": "Welcome5"
+        }
+    }
+}</Value>
+    </AssignVariable>
+    <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+    <!-- SAP API Management's schema requires AssignTo even when only
+	     AssignVariable is used. createNew="false" and no Set/Copy content means
+	     this reassigns the request to itself - a no-op beyond the AssignVariable
+	     above. -->
+    <AssignTo createNew="false"
+        type="request">request</AssignTo>
+</AssignMessage>

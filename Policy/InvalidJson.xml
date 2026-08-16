@@ -1,0 +1,31 @@
+<!-- can be used to create custom messages in case of an error condition -->
+<RaiseFault async="true"
+	continueOnError="false"
+	enabled="true"
+	xmlns="http://www.sap.com/apimgmt">
+	<!-- Defines the response message returned to the requesting client -->
+	<FaultResponse>
+		<Set>
+			<!-- Sets or overwrites HTTP headers in the respone message -->
+			<Headers />
+			<Payload contentType="application/json"
+				variablePrefix="#"
+				variableSuffix="%">
+			    {
+			        "fault":{
+			            "faultstring":"#ERRORMSG%"
+			            "detail":{
+			                "errorcode"      :"#tv4ErrorCode%",
+			                "path"  :"#tv4ErrorDataPath%",
+			                "ErrorMsg"       :"#ERRORMSG%"
+			            }
+			        }
+			    }
+			</Payload>
+			<StatusCode>400</StatusCode>
+			<!-- sets the reason phrase of the response -->
+			<ReasonPhrase>Bad Request</ReasonPhrase>
+		</Set>
+	</FaultResponse>
+	<IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</RaiseFault>
