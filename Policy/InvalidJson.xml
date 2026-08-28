@@ -13,11 +13,10 @@
 				variableSuffix="%">
 			    {
 			        "fault":{
-			            "faultstring":"#ERRORMSG%"
+			            "faultstring":"#ERRORMSG%",
 			            "detail":{
 			                "errorcode"      :"#tv4ErrorCode%",
-			                "path"  :"#tv4ErrorDataPath%",
-			                "ErrorMsg"       :"#ERRORMSG%"
+			                "path"  :"#tv4ErrorDataPath%"
 			            }
 			        }
 			    }

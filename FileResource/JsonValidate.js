@@ -9,6 +9,21 @@
         return null;
     }
 
+    // tv4 reports a missing required property against the object that was
+    // supposed to contain it, so dataPath is "" for a top-level field and the
+    // property name lives only in params.key. Extra-property errors are
+    // already prefixed with the offending key by tv4, which is why those
+    // showed a path and missing ones did not - append the key to even it out.
+    function errorPath(err) {
+        var path = String(err.dataPath || "");
+        var key = err.params && err.params.key;
+        // 302 OBJECT_REQUIRED, 304 OBJECT_DEPENDENCY_KEY
+        if (key && (err.code === 302 || err.code === 304)) {
+            path += "/" + key;
+        }
+        return path;
+    }
+
     function verdict(valid, code, dataPath, schemaPath, msg) {
         context.setVariable("validRequest", valid);
         context.setVariable("tv4ErrorCode", code);
@@ -74,5 +89,5 @@
     if (result.valid) { return; }
 
     var err = result.error || {};
-    verdict(false, err.code, err.dataPath, err.schemaPath, err.message);
+    verdict(false, err.code, errorPath(err), err.schemaPath, err.message);
 })();
